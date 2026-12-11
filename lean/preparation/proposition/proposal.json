@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Sites are numbered $1,\\ldots,N$. The Hilbert space has an orthonormal occupation basis indexed by binary configurations with no two adjacent occupied sites. The inaccessible boundary sites $0$ and $N+1$ are empty. ",
+      "id": "open-chain",
+      "lean_fragment": "  let allowed (n : ℕ) (a : Fin (3 * n) → Bool) : Prop :=\n    ∀ i j : Fin (3 * n), i.val + 1 = j.val → ¬ (a i = true ∧ a j = true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c_j$ remove a fermion from site $j$ with sign $(-1)^{\\sum_{k<j}a_k}$ in the occupation configuration $a$, and give zero if that site is empty. Write $\\widehat n_j$ for the occupation projection at site $j$, $P_j=I-\\widehat n_j$, and $P_0=P_{N+1}=I$. Define\n$$\nd_j=P_{j-1}c_jP_{j+1},\\qquad Q(y)=\\sum_{j=1}^{N}\\lambda_j d_j,\\qquad\nH(y)=Q(y)Q(y)^\\dagger+Q(y)^\\dagger Q(y).\n$$",
+      "id": "dressed-charge",
+      "lean_fragment": "  let charge (n : ℕ) (y : ℝ) :\n      Matrix (Fin (3 * n) → Bool) (Fin (3 * n) → Bool) ℂ :=\n    fun a b =>\n      ∑ j : Fin (3 * n),\n        if allowed n a ∧ allowed n b ∧ a j = false ∧ b j = true ∧\n            (∀ k : Fin (3 * n), k ≠ j → a k = b k) then\n          ((if j.val % 3 = 2 then (1 : ℝ) else y) : ℂ) *\n            (-1 : ℂ) ^ (Finset.univ.filter\n              (fun k : Fin (3 * n) => k.val < j.val ∧ b k = true)).card\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\dagger$ is the Hilbert-space adjoint and the staggering of type two is $\\lambda_{3p-2}=\\lambda_{3p-1}=y$ and $\\lambda_{3p}=1$ for $1\\le p\\le n$. ",
+      "id": "staggering-two",
+      "lean_fragment": "((if j.val % 3 = 2 then (1 : ℝ) else y) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ground state satisfies $H(y)\\Psi_n(y)=0$ and is supported on configurations with exactly $n$ occupied sites. ",
+      "id": "ground-state",
+      "lean_fragment": "  let hamiltonian (n : ℕ) (y : ℝ) :\n      Matrix (Fin (3 * n) → Bool) (Fin (3 * n) → Bool) ℂ :=\n    let q := charge n y\n    q * q.conjTranspose + q.conjTranspose * q\n  let ground (n : ℕ) (y : ℝ) (ψ : (Fin (3 * n) → Bool) → ℂ) : Prop :=\n    ψ ≠ 0 ∧\n    (∀ a : Fin (3 * n) → Bool, ψ a ≠ 0 →\n      allowed n a ∧ (Finset.univ.filter (fun j : Fin (3 * n) => a j = true)).card = n) ∧\n    (hamiltonian n y).mulVec ψ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The density is\n$$\n\\rho_n^{(j)}(y)=\n\\frac{\\langle\\Psi_n(y),\\widehat n_j\\Psi_n(y)\\rangle}{\\|\\Psi_n(y)\\|^2}.\n$$",
+      "id": "normalised-density",
+      "lean_fragment": "  let weight (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2\n  let density (n : ℕ) (ψ : (Fin (3 * n) → Bool) → ℂ) : ℝ :=\n    (∑ a : Fin (3 * n) → Bool,\n      if ∃ j : Fin (3 * n), j.val + 1 = centre n ∧ a j = true then weight (ψ a) else 0) /\n    (∑ a : Fin (3 * n) → Bool, weight (ψ a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix any $y\\in\\mathbb R$. For each $n\\ge 1$, take a nonzero zero-energy ground state $\\Psi_n(y)$ of the open staggered fermion chain defined below, on $N=3n$ sites in the sector with $n$ particles.",
+      "id": "existence",
+      "lean_fragment": "  ∀ y : ℝ,\n    (∀ m : ℕ, ∃ ψ : (Fin (3 * (m + 1)) → Bool) → ℂ, ground (m + 1) y ψ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nj_c(n)=\n\\begin{cases}\n3n/2 & \\text{if }n\\text{ is even},\\\\\n3(n+1)/2 & \\text{if }n\\text{ is odd}.\n\\end{cases}\n$$",
+      "id": "centre-index",
+      "lean_fragment": "  let centre (n : ℕ) : ℕ :=\n    if n % 2 = 0 then (3 * n) / 2 else (3 * (n + 1)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\rho_n^{(j_c(n))}(y)=\n\\begin{cases}\n\\dfrac{2t^2}{1+2t^2+\\sqrt{1+8t^2}} & \\text{if }0\\le t\\le 1,\\\\[6pt]\n\\dfrac{4t^2-1-4t\\sqrt{t^2-1}}{1+8t^2} & \\text{if }t>1.\n\\end{cases}\n$$",
+      "id": "limit-value",
+      "lean_fragment": "  let predictedDensity (y : ℝ) : ℝ :=\n    let t := |y|\n    if t ≤ 1 then\n      2 * t ^ 2 / (1 + 2 * t ^ 2 + Real.sqrt (1 + 8 * t ^ 2))\n    else\n      (4 * t ^ 2 - 1 - 4 * t * Real.sqrt (t ^ 2 - 1)) / (1 + 8 * t ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $y=0$ the state in this sector occupies precisely the sites $3p-1$, so $\\rho_n^{(j_c(n))}(0)=0$. Changing the sign of each occupied-site basis factor on sites congruent to one or two modulo three conjugates $H(y)$ to $H(-y)$ and preserves all occupation probabilities. This gives the dependence on $|y|$.",
+      "id": "zero-and-sign",
+      "lean_fragment": "  let predictedDensity (y : ℝ) : ℝ :=\n    let t := |y|\n    if t ≤ 1 then\n      2 * t ^ 2 / (1 + 2 * t ^ 2 + Real.sqrt (1 + 8 * t ^ 2))\n    else\n      (4 * t ^ 2 - 1 - 4 * t * Real.sqrt (t ^ 2 - 1)) / (1 + 8 * t ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such choice of the ground states, prove that the normalized occupation probabilities at these sites converge as $n\\to\\infty$ and that, with $t=|y|$,\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(j_c(n))}(y)=\n\\begin{cases}\n\\dfrac{2t^2}{1+2t^2+\\sqrt{1+8t^2}} & \\text{if }0\\le t\\le 1,\\\\[6pt]\n\\dfrac{4t^2-1-4t\\sqrt{t^2-1}}{1+8t^2} & \\text{if }t>1.\n\\end{cases}\n$$",
+      "id": "full-sequence-limit",
+      "lean_fragment": "    (∀ ψ : (m : ℕ) → (Fin (3 * (m + 1)) → Bool) → ℂ,\n      (∀ m : ℕ, ground (m + 1) y (ψ m)) →\n        Filter.Tendsto (fun m : ℕ => density (m + 1) (ψ m)) Filter.atTop\n          (nhds (predictedDensity y)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26115840f0359ad2240d726c7acc38097fb3a5db",
+  "reading": {
+    "en": {
+      "contribution": "The proposition requires a ground state for each positive particle count and convergence of the centre occupation probability for every real coupling and every sequence of such states. The two conjectured expressions share the critical value, and sign conjugation makes the coupling magnitude sufficient.",
+      "credit": "Matteo Beccaria and Christian Hagendorf proposed the centre density conjecture in their 2012 paper, in section three, subsection two, part three. The authors credit cohomology work by Liza Huijse and Kareljan Schoutens for ground-state existence and uniqueness at nonzero coupling. Trureturing settled the related finite endpoint relation.",
+      "motivation": "Stable perturbative coefficients in the second staggering of the supersymmetric open fermion chain led the original authors to propose exact thermodynamic densities at central sites on both sides of the critical coupling.",
+      "statement": "Fix any $y\\in\\mathbb R$. For each $n\\ge 1$, take a nonzero zero-energy ground state $\\Psi_n(y)$ of the open staggered fermion chain defined below, on $N=3n$ sites in the sector with $n$ particles. Set\n$$\nj_c(n)=\n\\begin{cases}\n3n/2 & \\text{if }n\\text{ is even},\\\\\n3(n+1)/2 & \\text{if }n\\text{ is odd}.\n\\end{cases}\n$$\nFor every such choice of the ground states, prove that the normalized occupation probabilities at these sites converge as $n\\to\\infty$ and that, with $t=|y|$,\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(j_c(n))}(y)=\n\\begin{cases}\n\\dfrac{2t^2}{1+2t^2+\\sqrt{1+8t^2}} & \\text{if }0\\le t\\le 1,\\\\[6pt]\n\\dfrac{4t^2-1-4t\\sqrt{t^2-1}}{1+8t^2} & \\text{if }t>1.\n\\end{cases}\n$$\nThe first branch is the rationalized form of the paper's weak-coupling expression $\\frac{1+2t^2-\\sqrt{1+8t^2}}{2(t^2-1)}$ for $0\\le t<1$. It gives $1/3$ at $t=1$, the value of the strong-coupling expression there.",
+      "title": "Beccaria and Hagendorf’s centre density conjecture for the open staggered fermion chain"
+    },
+    "zh": {
+      "contribution": "目标要求每个正整数粒子数均有非零零能基态，并且对任意固定实耦合及任意这种基态序列，中心占据概率收敛到原文所列两支闭式。两支在临界点取共同值，耦合符号由占据基的对角酉共轭消去。",
+      "credit": "Matteo Beccaria 与 Christian Hagendorf 在二〇一二年论文第三节第二小节第三部分的中心密度段提出本猜想。非零耦合下基态存在性及唯一性的上同调依据由原文归功于 Liza Huijse 与 Kareljan Schoutens。Trureturing 已解决相关有限链端点关系。",
+      "motivation": "原作者在超对称开边界费米子链的第二种交错方式中发现中心格点占据概率的微扰展开存在稳定系数，并据此提出临界耦合两侧的精确热力学密度猜想。",
+      "statement": "固定任意 $y\\in\\mathbb R$。对每个 $n\\ge 1$，在下述具有 $N=3n$ 个格点的开边界交错费米子链中，取 $n$ 粒子扇区的一个非零零能基态 $\\Psi_n(y)$。令\n$$\nj_c(n)=\n\\begin{cases}\n3n/2 & \\text{若 }n\\text{ 为偶数},\\\\\n3(n+1)/2 & \\text{若 }n\\text{ 为奇数}.\n\\end{cases}\n$$\n证明对基态的任意这种选取，上述格点的归一化占据概率随 $n\\to\\infty$ 收敛，且令 $t=|y|$ 时有\n$$\n\\lim_{n\\to\\infty}\\rho_n^{(j_c(n))}(y)=\n\\begin{cases}\n\\dfrac{2t^2}{1+2t^2+\\sqrt{1+8t^2}} & \\text{若 }0\\le t\\le 1,\\\\[6pt]\n\\dfrac{4t^2-1-4t\\sqrt{t^2-1}}{1+8t^2} & \\text{若 }t>1.\n\\end{cases}\n$$\n在 $0\\le t<1$ 时，第一支是原文弱耦合公式 $\\frac{1+2t^2-\\sqrt{1+8t^2}}{2(t^2-1)}$ 的有理化形式。在 $t=1$ 处取值 $1/3$，与强耦合公式在该点的值相同。",
+      "title": "贝卡里亚与哈根多夫的开边界交错费米子链中心密度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052910-DE30-StaggeredFermionChainCentreDensityLimit",
+  "review_scope": {
+    "boundary_cases": "The parity choices select actual sites even at the smallest size. Both exterior sites are empty. At zero coupling the polarised state has empty centre sites. The weak and strong expressions coincide at unit absolute coupling.",
+    "correspondence": {
+      "conclusion": "The entire sequence of centre occupation probabilities tends to the conjectured real value in the appropriate coupling branch, with the critical value included. The frozen proposition has the positive conjectured direction.",
+      "correspondence": "The legal support, fermion sign, staggering, adjoint, Hamiltonian, particle sector, physical centre index, modulus-square weights and both proposed closed expressions agree. The weak fraction is rationalised at its removable singularity and sign conjugation preserves occupation probabilities.",
+      "definitions": "Section two defines nearest-neighbour exclusion, empty virtual boundaries, the dressed fermion annihilators, supercharge, Hamiltonian, and second staggering. Section three defines normalised occupation density. The frozen matrices reproduce these operators on the legal occupation basis.",
+      "hypotheses": "Fix an arbitrary real coupling and require a nonzero zero-energy state in the correct particle sector at every positive size. The source gives existence and uniqueness up to scaling at nonzero coupling and an explicit polarised state at zero.",
+      "reviewer": "site-review-SNjEkxPpIxXC37Fe_Xu5iC5-_vzSuyzOHg1zhDoDTas",
+      "scope": "The centre limit is an independent conjecture proposed in the original paper. The preceding finite endpoint relation, first-site limits, different staggering and other length class are separate questions. The recorded endpoint theorem settles just the finite relation.",
+      "source_statement": "Printed page thirteen of arXiv version two, section three, subsection two, part three, gives the parity-dependent centre sites and inferred infinite-size expressions. The introduction to section three explicitly describes such expressions as conjectures."
+    },
+    "dependencies": "The target imports Mathlib and explicitly uses finite sums, Boolean configurations, complex matrices, adjoints, real square roots and topological convergence. The paper attributes finite-size existence for nonzero coupling to cohomology. The target assumes no prior limiting result.",
+    "domains": "Positive natural particle counts are represented by the successor of an arbitrary natural index. Occupations are finite Boolean words, state amplitudes are complex, and couplings and densities are real.",
+    "nonvacuity": "The separate existence conjunct gives a ground state for every positive size. Nonzero finite vectors have positive squared norm. Choice supplies a full sequence and convergence is required for every such sequence.",
+    "preparer": "site-publication-26115840f0359ad2240d726c7acc38097fb3a5db",
+    "reviewer": "site-review-SNjEkxPpIxXC37Fe_Xu5iC5-_vzSuyzOHg1zhDoDTas",
+    "source_sha256": "43a1508bdf57af9e4fb87313b3d2c44e8cb3a14a4aeed7df275710b9da85cf9f",
+    "target_digest": "a13b75674763d7bef88c3dfa2a6b2884debddab96a922819d3ac559b23af9267"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matteo Beccaria",
+      "Christian Hagendorf"
+    ],
+    "locator": "Section three, subsection two, part three, centre density paragraph on page thirteen. 第三节第二小节第三部分，第十三页中心格点密度段。",
+    "path": "README.md",
+    "prior_credit": "Beccaria and Hagendorf proposed the open-chain limit by resumming stable coefficients of the weak- and strong-coupling expansions. They identified the resulting expressions with densities in the parity-odd ground state of the staggered periodic chain. 贝卡里亚与哈根多夫根据弱耦合与强耦合展开的稳定系数提出开链极限，并将所得表达式与交错周期链奇宇称基态的密度对应。",
+    "revision": "26115840f0359ad2240d726c7acc38097fb3a5db",
+    "sha256": "43a1508bdf57af9e4fb87313b3d2c44e8cb3a14a4aeed7df275710b9da85cf9f"
+  },
+  "source_digest": "43a1508bdf57af9e4fb87313b3d2c44e8cb3a14a4aeed7df275710b9da85cf9f",
+  "sources": {
+    "README.md": {
+      "sha256": "43a1508bdf57af9e4fb87313b3d2c44e8cb3a14a4aeed7df275710b9da85cf9f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical\n\ndef wishpool_target_prop : Prop :=\n  let allowed (n : ℕ) (a : Fin (3 * n) → Bool) : Prop :=\n    ∀ i j : Fin (3 * n), i.val + 1 = j.val → ¬ (a i = true ∧ a j = true)\n  let charge (n : ℕ) (y : ℝ) :\n      Matrix (Fin (3 * n) → Bool) (Fin (3 * n) → Bool) ℂ :=\n    fun a b =>\n      ∑ j : Fin (3 * n),\n        if allowed n a ∧ allowed n b ∧ a j = false ∧ b j = true ∧\n            (∀ k : Fin (3 * n), k ≠ j → a k = b k) then\n          ((if j.val % 3 = 2 then (1 : ℝ) else y) : ℂ) *\n            (-1 : ℂ) ^ (Finset.univ.filter\n              (fun k : Fin (3 * n) => k.val < j.val ∧ b k = true)).card\n        else 0\n  let hamiltonian (n : ℕ) (y : ℝ) :\n      Matrix (Fin (3 * n) → Bool) (Fin (3 * n) → Bool) ℂ :=\n    let q := charge n y\n    q * q.conjTranspose + q.conjTranspose * q\n  let ground (n : ℕ) (y : ℝ) (ψ : (Fin (3 * n) → Bool) → ℂ) : Prop :=\n    ψ ≠ 0 ∧\n    (∀ a : Fin (3 * n) → Bool, ψ a ≠ 0 →\n      allowed n a ∧ (Finset.univ.filter (fun j : Fin (3 * n) => a j = true)).card = n) ∧\n    (hamiltonian n y).mulVec ψ = 0\n  let centre (n : ℕ) : ℕ :=\n    if n % 2 = 0 then (3 * n) / 2 else (3 * (n + 1)) / 2\n  let weight (z : ℂ) : ℝ := z.re ^ 2 + z.im ^ 2\n  let density (n : ℕ) (ψ : (Fin (3 * n) → Bool) → ℂ) : ℝ :=\n    (∑ a : Fin (3 * n) → Bool,\n      if ∃ j : Fin (3 * n), j.val + 1 = centre n ∧ a j = true then weight (ψ a) else 0) /\n    (∑ a : Fin (3 * n) → Bool, weight (ψ a))\n  let predictedDensity (y : ℝ) : ℝ :=\n    let t := |y|\n    if t ≤ 1 then\n      2 * t ^ 2 / (1 + 2 * t ^ 2 + Real.sqrt (1 + 8 * t ^ 2))\n    else\n      (4 * t ^ 2 - 1 - 4 * t * Real.sqrt (t ^ 2 - 1)) / (1 + 8 * t ^ 2)\n  ∀ y : ℝ,\n    (∀ m : ℕ, ∃ ψ : (Fin (3 * (m + 1)) → Bool) → ℂ, ground (m + 1) y ψ) ∧\n    (∀ ψ : (m : ℕ) → (Fin (3 * (m + 1)) → Bool) → ℂ,\n      (∀ m : ℕ, ground (m + 1) y (ψ m)) →\n        Filter.Tendsto (fun m : ℕ => density (m + 1) (ψ m)) Filter.atTop\n          (nhds (predictedDensity y)))\n",
+    "state": "preparing",
+    "target_digest": "a13b75674763d7bef88c3dfa2a6b2884debddab96a922819d3ac559b23af9267"
+  },
+  "target_id": "proposition"
+}

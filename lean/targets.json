@@ -24,6 +24,30 @@
           "value": "本题要求确定开边界有限链内部密度的热力学极限，并给出跨临界点时极限对交错参数的精确依赖。"
         }
       },
+      "review": {
+        "boundary_cases": "The parity choices select actual sites even at the smallest size. Both exterior sites are empty. At zero coupling the polarised state has empty centre sites. The weak and strong expressions coincide at unit absolute coupling.",
+        "correspondence": {
+          "conclusion": "The entire sequence of centre occupation probabilities tends to the conjectured real value in the appropriate coupling branch, with the critical value included. The frozen proposition has the positive conjectured direction.",
+          "correspondence": "The legal support, fermion sign, staggering, adjoint, Hamiltonian, particle sector, physical centre index, modulus-square weights and both proposed closed expressions agree. The weak fraction is rationalised at its removable singularity and sign conjugation preserves occupation probabilities.",
+          "definitions": "Section two defines nearest-neighbour exclusion, empty virtual boundaries, the dressed fermion annihilators, supercharge, Hamiltonian, and second staggering. Section three defines normalised occupation density. The frozen matrices reproduce these operators on the legal occupation basis.",
+          "hypotheses": "Fix an arbitrary real coupling and require a nonzero zero-energy state in the correct particle sector at every positive size. The source gives existence and uniqueness up to scaling at nonzero coupling and an explicit polarised state at zero.",
+          "reviewer": "site-review-SNjEkxPpIxXC37Fe_Xu5iC5-_vzSuyzOHg1zhDoDTas",
+          "scope": "The centre limit is an independent conjecture proposed in the original paper. The preceding finite endpoint relation, first-site limits, different staggering and other length class are separate questions. The recorded endpoint theorem settles just the finite relation.",
+          "source_statement": "Printed page thirteen of arXiv version two, section three, subsection two, part three, gives the parity-dependent centre sites and inferred infinite-size expressions. The introduction to section three explicitly describes such expressions as conjectures."
+        },
+        "dependencies": "The target imports Mathlib and explicitly uses finite sums, Boolean configurations, complex matrices, adjoints, real square roots and topological convergence. The paper attributes finite-size existence for nonzero coupling to cohomology. The target assumes no prior limiting result.",
+        "domains": "Positive natural particle counts are represented by the successor of an arbitrary natural index. Occupations are finite Boolean words, state amplitudes are complex, and couplings and densities are real.",
+        "evidence": {
+          "audit_sha256": "0cc13d48b576fc624077633f6804dc07c4d191e80e62aa6c863b9303d9bdd653",
+          "owner_pull_request": 1,
+          "proposal_sha256": "78942667560f9c663ac2a96357a6865aa4ae6e538a41eb42ce3428b2ec71efba"
+        },
+        "nonvacuity": "The separate existence conjunct gives a ground state for every positive size. Nonzero finite vectors have positive squared norm. Choice supplies a full sequence and convergence is required for every such sequence.",
+        "preparer": "site-publication-26115840f0359ad2240d726c7acc38097fb3a5db",
+        "reviewer": "site-review-SNjEkxPpIxXC37Fe_Xu5iC5-_vzSuyzOHg1zhDoDTas",
+        "source_sha256": "43a1508bdf57af9e4fb87313b3d2c44e8cb3a14a4aeed7df275710b9da85cf9f",
+        "target_digest": "a13b75674763d7bef88c3dfa2a6b2884debddab96a922819d3ac559b23af9267"
+      },
       "source": {
         "authors": [
           "Matteo Beccaria",
@@ -35,7 +59,7 @@
         "revision": "26115840f0359ad2240d726c7acc38097fb3a5db",
         "sha256": "43a1508bdf57af9e4fb87313b3d2c44e8cb3a14a4aeed7df275710b9da85cf9f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a13b75674763d7bef88c3dfa2a6b2884debddab96a922819d3ac559b23af9267"
     }
   }
