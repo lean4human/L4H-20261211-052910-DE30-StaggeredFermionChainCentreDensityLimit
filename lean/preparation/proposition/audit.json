@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The chain with one particle has three sites. The predicate includes both physical endpoints without a periodic wrap-around condition.",
+      "clause": "open-chain",
+      "conclusion": "The legal words implement exactly the open-boundary nearest-neighbour exclusion from section two, subsection one.",
+      "definitions": "The allowed predicate excludes two simultaneously occupied sites at successive zero-based indices, precisely the legal hard-core basis.",
+      "dependencies": "Finite types, Boolean occupations and the explicit successor relation implement the basis without physical assumptions beyond the manuscript.",
+      "hypotheses": "The exterior sites are inaccessible and empty. Adjacency is solely between successive actual chain sites.",
+      "nonvacuity": "The word occupying the second site of each successive block of three is an allowed word in the required particle sector.",
+      "quantifiers": "Each positive particle count gives a chain with three times that many sites, and the words range over all Boolean occupations of these sites.",
+      "scope_and_credit": "The basis and open boundaries are defined by Beccaria and Hagendorf in section two of their 2012 paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint projectors are identity because the virtual sites are empty. An empty actual input site gives zero contribution.",
+      "clause": "dressed-charge",
+      "conclusion": "The resulting charge matrix is exactly the dressed supercharge on the legal basis, extended by zero on the illegal complement.",
+      "definitions": "A contributing entry deletes one occupied site from the column word to obtain the row word. Its fermionic sign is the parity of the number of occupied sites strictly to the left.",
+      "dependencies": "The matrix entries use explicit Boolean equality tests, finite sums, and the occupation-count sign. No assumed density identity enters them.",
+      "hypotheses": "Both words must be legal and the input must occupy the removed site. The neighbour projectors act as identity for such input, because a legal occupied site already has both neighbours empty.",
+      "nonvacuity": "The charge has a finite sum at every size and coupling, including zero coupling, which preserves the unit-coefficient terms.",
+      "quantifiers": "At a fixed real coupling and finite size, the charge entry sums over every actual site for each pair of occupation words.",
+      "scope_and_credit": "The paper defines the dressed annihilator and supercharge in section two, subsection one. The occupation-matrix sign realizes the stated fermion anticommutation rules.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last physical site always carries the unit coefficient. At critical positive coupling all coefficients coincide.",
+      "clause": "staggering-two",
+      "conclusion": "The frozen coefficient selection implements the source second staggering, with the correct complex scalar cast.",
+      "definitions": "Remainder two for the zero-based index corresponds to one-based sites divisible by three. All other sites carry the real parameter.",
+      "dependencies": "Natural remainder arithmetic and the real-to-complex scalar cast fully determine these coefficients.",
+      "hypotheses": "Equation two of the source fixes the first two coefficients of each block to the parameter and the third to one.",
+      "nonvacuity": "Every real coupling defines this coefficient pattern, and the source treats zero coupling by its explicit polarised state.",
+      "quantifiers": "For each positive chain length in the target, every site belongs to exactly one of the three-site blocks with fixed real coupling.",
+      "scope_and_credit": "The parameter pattern is equation two of the original paper. Its first staggering has a different centre-density conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The charge and Hamiltonian are defined at zero coupling as well as at nonzero coupling. The paper supplies the polarised state at zero.",
+      "clause": "ground-state",
+      "conclusion": "On the legal subspace the matrix-vector equation is precisely the zero-energy equation in the source. Support in that subspace removes the artificial illegal complement.",
+      "definitions": "Conjugate transpose is the true adjoint in these orthonormal coordinates. The Hamiltonian is the sum of both ordered products of the charge and its adjoint.",
+      "dependencies": "The Hamiltonian is explicitly built from the charge and matrix adjoint using Mathlib. Its anticommutator form is positive semidefinite.",
+      "hypotheses": "The state is nonzero, its support consists of legal words with the correct number of particles, and the Hamiltonian annihilates it.",
+      "nonvacuity": "Existence is asserted separately at every positive size. The condition that the vector is nonzero removes meaningless density denominators.",
+      "quantifiers": "The predicate concerns every complex-valued amplitude vector on the finite occupation-word domain at the chosen size and coupling.",
+      "scope_and_credit": "The zero-energy particle sector and nonzero-coupling cohomology result are stated in section two, subsection one with credit to reference fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parity cases select actual sites. Every squared amplitude is nonnegative even for zero entries or complex phases.",
+      "clause": "normalised-density",
+      "conclusion": "The ratio gives the normalised occupation expectation at the centre position specified in the source, with a real result.",
+      "definitions": "The sum of squared real and imaginary parts is the squared modulus. The numerator retains just the coordinates whose selected physical site is occupied.",
+      "dependencies": "Finite sums, modulus squares and real division are explicit and independent of any conjectured density value.",
+      "hypotheses": "The legal nonzero ground state vanishes on all illegal configurations, so summing over all Boolean words is equivalent to summing over the hard-core basis.",
+      "nonvacuity": "A nonzero vector has at least one nonzero amplitude with strictly positive squared weight, making the denominator positive.",
+      "quantifiers": "For every positive size and state in the specified sector, both sums range over the entire finite basis of occupation words.",
+      "scope_and_credit": "The density definition is in section three, subsection one, part three. The choice of observed site comes from the centre paragraph on page thirteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source states existence and uniqueness for nonzero coupling by cohomology and supplies the polarised state at zero in section three, subsection two, part one.",
+      "clause": "existence",
+      "conclusion": "The existential conjunct makes explicit the manuscript instruction to take a ground state at each positive finite size.",
+      "definitions": "The dependent amplitude-vector type has exactly one coordinate for each Boolean configuration on the corresponding finite chain.",
+      "dependencies": "Finite-size existence remains a proof obligation of the frozen proposition. The original paper and its reference fourteen provide the stated mathematical basis.",
+      "hypotheses": "The existence quantifier requires the complete ground predicate, including legal support, exact particle number, nonzero amplitude vector, and zero energy.",
+      "nonvacuity": "A state at every size is available by the first conjunct, and classical choice gives a sequence. Normalisation makes arbitrary nonzero scaling immaterial.",
+      "quantifiers": "The outer quantifier fixes an arbitrary real coupling before the natural index varies. The successor of the natural index enumerates all positive particle counts.",
+      "scope_and_credit": "The existence and uniqueness at nonzero coupling are credited to the cohomology work cited by the authors. The centre limit is their own conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At particle count one the selected site is three. Every even positive count and every odd positive count gives a positive centre at most the chain length.",
+      "clause": "centre-index",
+      "conclusion": "The selected values reproduce the even-count and odd-count centre sites in the original paragraph.",
+      "definitions": "The one-based centre is converted to a physical Fin site by testing the zero-based index plus one in the density definition.",
+      "dependencies": "The centre depends only on natural arithmetic. Both parity choices remain in the sequence in the concluding limit.",
+      "hypotheses": "The length is three times the particle count, and the parity conditions ensure the natural-number divisions by two are exact.",
+      "nonvacuity": "There is exactly one physical site with the specified one-based index at every positive count, including the smallest chain.",
+      "quantifiers": "The centre is specified at each positive particle count with exactly one branch according to parity.",
+      "scope_and_credit": "Printed page thirteen defines these centre positions. The separate first-staggering centre conjecture has a different site selection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak denominator is strictly positive including the critical point, where both original branches have the same continuous value. The strong denominator is also positive throughout its domain.",
+      "clause": "limit-value",
+      "conclusion": "The predicted value equals the conjectured page thirteen expressions, with one third at the shared critical point, and zero at zero coupling.",
+      "definitions": "The weak fraction is rationalised by multiplying its numerator by the conjugate radical expression and cancelling the common factor away from unit coupling. The strong branch retains the negative radical term.",
+      "dependencies": "The expression uses only Mathlib real arithmetic, absolute values and square roots. It does not depend on the choice of ground state.",
+      "hypotheses": "The weak branch covers magnitudes at most one and the strong branch covers magnitudes above one, ensuring a nonnegative radicand in the strong branch.",
+      "nonvacuity": "Every real parameter has a defined predicted value. The absolute-value representation is equivalent because opposite couplings have unitarily corresponding states with identical occupation probabilities.",
+      "quantifiers": "Every fixed real coupling has a nonnegative magnitude and belongs to exactly one of the two displayed branches.",
+      "scope_and_credit": "These are the two unnumbered proposed centre-density expressions in section three, subsection two, part three. They are compared there to periodic-chain odd-parity densities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero coupling the polarised state occupies sites with one-based remainder two modulo three. Both parity-dependent centre sites are divisible by three and hence empty.",
+      "clause": "zero-and-sign",
+      "conclusion": "Conjugacy of the Hamiltonians gives corresponding zero-energy states and equal occupation densities. Thus the absolute value in the predicted density preserves the source claim.",
+      "definitions": "The diagonal unitary multiplies each configuration by the parity sign of the number of occupied sites in the first two positions of each period-three block.",
+      "dependencies": "The sign equivalence and zero-coupling check follow from the explicit source operator model and do not assume the thermodynamic conjecture.",
+      "hypotheses": "The transformation preserves hard-core support, the particle count and squared amplitudes. It changes the sign of exactly the parameter-dependent annihilation terms and their adjoints.",
+      "nonvacuity": "The explicit polarised state is nonzero at every positive size. For other couplings the source provides the cohomological existence fact.",
+      "quantifiers": "The universal real parameter includes zero and opposite real couplings of any fixed magnitude.",
+      "scope_and_credit": "The zero-coupling polarised state is given by the paper in section three, subsection two, part one. The sign and critical-value conventions express the same mathematical conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index starts with the smallest allowed positive size and includes all large sizes of each parity. Zero and unit absolute coupling are retained.",
+      "clause": "full-sequence-limit",
+      "conclusion": "The final Tendsto requires convergence of the entire sequence to the chosen closed expression. It includes both even and odd particle counts.",
+      "definitions": "The natural-number atTop filter and neighbourhood filter of the predicted real value express convergence of the sequence of centre occupation probabilities.",
+      "dependencies": "The limit uses Mathlib real topology. No premise assumes scale-free expansions, convergence, the endpoint relation or a periodic-chain limit.",
+      "hypotheses": "Every member of the sequence satisfies the complete ground predicate at its matching size and the same fixed coupling, without an assumed limit.",
+      "nonvacuity": "The existence conjunct supplies an admissible dependent sequence by choice, while each vector is nonzero so its normalised density is defined.",
+      "quantifiers": "For each fixed real coupling every dependent sequence of ground-state vectors is quantified, with one vector at each successive positive particle count.",
+      "scope_and_credit": "The source authors infer the open-chain bulk expression from stable expansion coefficients on page thirteen. The fixed Trureturing endpoint settlement concerns a separate finite relation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "78942667560f9c663ac2a96357a6865aa4ae6e538a41eb42ce3428b2ec71efba",
+  "repository": "lean4human/L4H-20261211-052910-DE30-StaggeredFermionChainCentreDensityLimit",
+  "reviewer_operation": "site-review-SNjEkxPpIxXC37Fe_Xu5iC5-_vzSuyzOHg1zhDoDTas",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire centre-density conjecture on printed page thirteen is covered, including the parity-specific site and both weak and strong limiting values. The earlier open-chain model, second staggering, real parameter, legal occupation sector, zero-energy state, existence and normalised occupation density are all accounted for. Diagonal sign conjugation preserves the densities and the rationalised weak expression gives the shared critical value. The target states the full sequence limit for each fixed parameter and every ground-state sequence, without assuming scale-free coefficients or limit existence. The finite endpoint relation is independently stated and settled, while the frozen centre limit remains open.",
+  "source_digest": "43a1508bdf57af9e4fb87313b3d2c44e8cb3a14a4aeed7df275710b9da85cf9f",
+  "target_id": "proposition"
+}
